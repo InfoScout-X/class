@@ -1,3 +1,9 @@
+## 开发顺序与验收
+
+V1 已合入，禁止重写。实现支付回调前先补齐数据库幂等约束。若尚无 V2，首批仅处理 schema 模块的这一个前置缺口，独立验收后再推进业务。V2 已合入时按原说明书重新评估其余需求，按实际依赖选取一个能独立验证的业务切片，并带上对应自动测试。
+
+仅新增 V2__*.sql，MySQL 8。edu_idempotency_record 的 user_id 允许 NULL。现有 uk_idem 不会拦截同 scope、同 idempotency_key 的重复匿名回调。要求数据库原子拒绝这种重复，保留 uk_idem，仍允许不同用户（含 0）、不同 scope 或不同键独立使用，NULL 不与任何真实用户冲突。不得删除或改写历史数据，存在重复时迁移应显式失败。真实数据库行为由 MigrationIT 在 CI 验证。
+
 ### 8.9 数据表与约束
 
 所有业务表必备三字段：`id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY`、`create_time DATETIME(3) NOT NULL`、`update_time DATETIME(3) NOT NULL`（由应用显式写 UTC 时间，默认值 `CURRENT_TIMESTAMP(3)` 仅作兜底）；需要并发控制的表带 `version INT NOT NULL DEFAULT 1`。布尔字段统一 `is_xxx TINYINT UNSIGNED NOT NULL DEFAULT 0` + `CHECK (is_xxx IN (0,1))`，Java 属性不带 `is` 前缀（如 `is_free_preview` ↔ `freePreview`），由 MyBatis `resultMap` 映射。表统一 `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci`。

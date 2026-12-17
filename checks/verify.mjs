@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {readFileSync as read, readdirSync, existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
@@ -35,6 +36,13 @@ if(process.argv.includes('schema')||files.length)test('migration contract',()=>{
   const first=read(sqlDir+'/'+files[0],'utf8')
   assert(!/\b(?:insert|drop|truncate|delete|replace|update\s+\w+\s+set)\b/.test(ddl(first)),'initial migration must contain schema only')
   tables(first,contract)
+  assert.equal(createHash('sha256').update(first.replaceAll('\r\n','\n')).digest('hex'),'fa00b51a46d14210e9eb5e42b9fe878ded3d57da944838832d50bcc1ade03e35','V1 is immutable')
+  if(files.length>1){
+    assert(files[1].startsWith('V2__'),'expected callback idempotency migration')
+    const v2=ddl(read(sqlDir+'/'+files[1],'utf8'))
+    assert(/\bedu_idempotency_record\b/.test(v2) && /\bunique\b/.test(v2),'expected database uniqueness')
+    assert(!/\b(?:insert|drop|truncate|delete|replace|update\s+\w+\s+set)\b/.test(v2),'preserve existing records and keys')
+  }
 })
 if(config.modules.frontend)test('Vue entry and source syntax',()=>{
   const js=read('frontend/src/main.js','utf8')

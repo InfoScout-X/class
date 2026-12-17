@@ -41,7 +41,9 @@
       "localTestCmd": "node checks/verify.mjs schema",
       "reviewContext": [
         "checks/verify.mjs",
-        "checks/tables.json"
+        "checks/tables.json",
+        "checks/schema.md",
+        "backend/src/test/java/MigrationIT.java"
       ],
       "specPath": "checks/schema.md",
       "typecheckCmd": "node --check checks/verify.mjs"
@@ -56,7 +58,8 @@
     "backend/src/test/java/MigrationIT.java",
     "frontend/tests/entry.test.js",
     ".github/**",
-    "duty.json"
+    "duty.json",
+    "backend/src/main/resources/db/migration/V1__init_schema.sql"
   ],
   "requiredChecks": [
     "backend",
