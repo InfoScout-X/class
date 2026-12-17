@@ -1,5 +1,6 @@
 package com.eduplatform.order.domain;
 
+import com.eduplatform.order.domain.statemachine.OrderStateMachine;
 import org.junit.jupiter.api.Test;
 
 import java.io.DataInputStream;

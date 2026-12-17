@@ -7,6 +7,7 @@ import com.eduplatform.order.domain.policy.RefundEligibilityPolicy;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -72,7 +73,7 @@ class RefundEligibilityPolicyTest {
 
     @Test
     void dataConsistencyWinsOverWindow() {
-        assertDenied(ctx(OrderStatus.PAID, PAID_AT, DEADLINE.plusDays(1), 21, 20),
+        assertDenied(ctx(OrderStatus.PAID, PAID_AT, DEADLINE.plus(1, ChronoUnit.DAYS), 21, 20),
                 "REFUND_DATA_INCONSISTENT");
     }
 
