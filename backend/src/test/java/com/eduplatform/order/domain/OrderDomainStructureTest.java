@@ -62,7 +62,9 @@ class OrderDomainStructureTest {
 
     @Test
     void allExpectedDomainTypesAreCompiled() throws Exception {
-        Path root = domainClassesRoot();
+        // Names below are package-qualified, so resolve them against the classes root,
+        // not the domain sub-root used by the bytecode scan.
+        Path root = classesRoot();
         assertNotNull(root);
         for (String name : List.of(
                 "com/eduplatform/order/domain/enums/OrderStatus.class",
@@ -83,10 +85,13 @@ class OrderDomainStructureTest {
         }
     }
 
-    private static Path domainClassesRoot() throws URISyntaxException {
-        Path location = Path.of(OrderStateMachine.class.getProtectionDomain()
+    private static Path classesRoot() throws URISyntaxException {
+        return Path.of(OrderStateMachine.class.getProtectionDomain()
                 .getCodeSource().getLocation().toURI());
-        return location.resolve("com/eduplatform/order/domain");
+    }
+
+    private static Path domainClassesRoot() throws URISyntaxException {
+        return classesRoot().resolve("com/eduplatform/order/domain");
     }
 
     /** Reads UTF8 entries from a class constant pool without requiring any bytecode library. */
