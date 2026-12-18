@@ -2,7 +2,7 @@
   "defaultBranch": "main",
   "maxChangedFiles": 24,
   "maxChangedLines": 1600,
-  "maxCiRetries": 1,
+  "maxCiRetries": 2,
   "maxModuleOpenPrs": 1,
   "maxRepoOpenPrs": 0,
   "modules": {
@@ -13,13 +13,13 @@
         "backend/src/test/**",
         "docs/**"
       ],
-      "localTestCmd": "node checks/verify.mjs backend",
+      "localTestCmd": "mvn -B -o -ntp -f backend/pom.xml test",
       "reviewContext": [
         "checks/verify.mjs",
         "checks/tables.json"
       ],
       "specPath": "checks/outline.md",
-      "typecheckCmd": "node --check checks/verify.mjs"
+      "typecheckCmd": "mvn -B -o -ntp -f backend/pom.xml test-compile"
     },
     "frontend": {
       "allowedPaths": [

@@ -40,7 +40,9 @@ jobs:
           DB_URL: jdbc:mysql://127.0.0.1:3306/verify?allowPublicKeyRetrieval=true&useSSL=false
           DB_USER: root
           DB_PASSWORD: ci-${{ github.run_id }}
-        run: mvn -B -ntp -f backend/pom.xml verify
+        run: mvn -B -ntp -f backend/pom.xml org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.12:report
+      - name: Check domain rule branches
+        run: python3 checks/coverage.py
   frontend:
     runs-on: ubuntu-latest
     steps:
