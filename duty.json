@@ -26,13 +26,13 @@
         "frontend/src/**",
         "frontend/tests/**"
       ],
-      "localTestCmd": "node checks/verify.mjs frontend",
+      "localTestCmd": "npm --prefix frontend run test:unit -- --maxWorkers=1 --minWorkers=1",
       "reviewContext": [
         "checks/verify.mjs",
         "checks/tables.json"
       ],
       "specPath": "checks/outline.md",
-      "typecheckCmd": "node --check checks/verify.mjs"
+      "typecheckCmd": "node checks/verify.mjs frontend"
     },
     "schema": {
       "allowedPaths": [
